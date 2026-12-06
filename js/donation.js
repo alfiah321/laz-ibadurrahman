@@ -5,6 +5,7 @@
   var sendButton = document.getElementById('send-calculation');
   var resultBox = document.getElementById('calculation-result');
   var status = document.getElementById('donation-status');
+  var qrisAmount = document.getElementById('qris-demo-amount');
   if (!typeSelect || !fieldsContainer || !calculateButton || !resultBox || !sendButton) return;
 
   var whatsappNumber = '6285265531560';
@@ -76,6 +77,7 @@
     sendButton.hidden = true;
     status.textContent = '';
     latestSummary = '';
+    if (qrisAmount) qrisAmount.textContent = 'Nominal akan tampil setelah perhitungan.';
   }
 
   function value(id) {
@@ -95,6 +97,7 @@
     resultBox.hidden = false;
     sendButton.hidden = false;
     status.textContent = isDue ? 'Estimasi kewajiban berhasil dihitung.' : 'Hasil perhitungan ditampilkan.';
+    if (qrisAmount) qrisAmount.textContent = 'Nominal simulasi: ' + (amount >= 0 ? currency.format(amount) : 'periksa kembali input');
     latestSummary = summary;
   }
 

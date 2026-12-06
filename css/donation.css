@@ -183,6 +183,55 @@
   font-size: 13px;
 }
 
+.qris-demo {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 20px;
+  border: 1px dashed rgba(21, 128, 61, .35);
+  border-radius: 14px;
+  background: #f8fbf8;
+  text-align: center;
+}
+
+.qris-demo__label {
+  color: var(--st-brand);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.qris-demo h3 {
+  font-size: 18px;
+}
+
+.qris-demo__code {
+  display: grid;
+  width: 150px;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 8px solid #fff;
+  outline: 1px solid #d5e1d7;
+  background-color: #fff;
+  background-image: repeating-conic-gradient(#163b26 0 25%, #fff 0 50%);
+  background-size: 18px 18px;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 900;
+  text-shadow: 0 1px 4px #000;
+}
+
+.qris-demo__amount {
+  color: var(--st-text);
+  font-weight: 800;
+}
+
+.qris-demo__note {
+  max-width: 340px;
+  color: var(--st-muted);
+  font-size: 12px;
+}
+
 @media (max-width: 760px) {
   .donation-wrap {
     grid-template-columns: 1fr;
