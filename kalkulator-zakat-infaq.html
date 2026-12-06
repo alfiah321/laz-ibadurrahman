@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Kalkulator zakat, infak, dan sedekah LAZ Ibadurrahman.">
+    <title>Kalkulator Zakat &amp; Infak — LAZ Ibadurrahman</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="assets/logo-lazibadurrahman.png">
+    <style>
+      .calc-page { min-height: 75vh; padding: clamp(48px, 7vw, 88px) 0; background: #f7faf7; }
+      .calc-shell { max-width: 860px; margin: 0 auto; }
+      .calc-card { padding: clamp(22px, 4vw, 40px); border: 1px solid #e1ebe3; border-radius: 20px; background: #fff; box-shadow: 0 20px 55px rgba(15, 31, 20, .08); }
+      .calc-intro { max-width: 680px; margin: 0 auto 32px; text-align: center; }
+      .calc-intro .st-h2 { margin: 12px 0; }
+      .calc-form { display: grid; gap: 20px; }
+      .calc-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+      .calc-field { display: grid; gap: 7px; }
+      .calc-field label { font-size: 14px; font-weight: 700; }
+      .calc-field input, .calc-field select { width: 100%; min-height: 48px; padding: 10px 13px; border: 1px solid #cbd9ce; border-radius: 10px; background: #fff; color: #0f1f14; font: 500 15px var(--st-font-body); }
+      .calc-field input:focus, .calc-field select:focus { outline: 3px solid rgba(21, 128, 61, .18); border-color: #15803d; }
+      .calc-help, .calc-note { color: #526457; font-size: 13px; line-height: 1.55; }
+      .calc-note { padding: 14px 16px; border-radius: 10px; background: #f0f8f2; }
+      .calc-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+      .calc-result { padding: 22px; border-radius: 14px; background: #f0f8f2; border: 1px solid #dcebe0; }
+      .calc-result[hidden], [hidden] { display: none !important; }
+      .calc-result h2 { margin-bottom: 8px; font: 700 20px var(--st-font-heading); }
+      .calc-result-amount { margin: 8px 0; color: #15803d; font: 900 clamp(28px, 5vw, 40px)/1.2 var(--st-font-heading); overflow-wrap: anywhere; }
+      .calc-result p { color: #425348; }
+      .calc-back { margin-bottom: 22px; }
+      .calc-footer { padding: 22px 0; text-align: center; color: #526457; font-size: 14px; }
+      @media (max-width: 600px) { .calc-fields { grid-template-columns: 1fr; } .calc-actions .st-btn { width: 100%; } }
+    </style>
+  </head>
+  <body>
+    <section class="st st-navbar-simple">
+      <header class="st-wrap nb">
+        <a class="st-brand" href="index.html" aria-label="LAZ Ibadurrahman — Beranda">
+          <span class="st-brand-mark">
+            <span class="st-brand-icon"><img src="assets/logo-lazibadurrahman.png" alt=""></span>
+            <span>LAZ Ibadurrahman</span>
+          </span>
+        </a>
+        <nav class="nb-nav" data-menu aria-label="Navigasi utama">
+          <ul class="nb-links">
+            <li data-menu-item><a class="nb-link" href="index.html"><span>Beranda</span></a></li>
+            <li data-menu-item><a class="nb-link" href="index.html#about"><span>Tentang Kami</span></a></li>
+            <li data-menu-item><a class="nb-link" href="index.html#features"><span>Program</span></a></li>
+            <li data-menu-item><a class="nb-link" href="index.html#contact"><span>Kontak</span></a></li>
+          </ul>
+          <div class="nb-actions" data-menu-item><a class="st-btn nb-cta" href="index.html#get-started"><span>Donasi</span></a></div>
+        </nav>
+        <button type="button" class="st-burger" data-menu-toggle aria-expanded="false" aria-label="Buka menu"><span></span><span></span><span></span></button>
+      </header>
+    </section>
+
+    <main class="st calc-page">
+      <div class="st-wrap calc-shell">
+        <p class="calc-back"><a class="nb-link" href="index.html">← Kembali ke Beranda</a></p>
+        <header class="calc-intro">
+          <p class="st-eyebrow">LAZ Ibadurrahman</p>
+          <h1 class="st-h2">Kalkulator <span class="hl">Zakat &amp; Infak</span></h1>
+          <p class="st-lead">Hitung estimasi zakat Anda atau tentukan nominal infak dengan mudah.</p>
+        </header>
+
+        <section class="calc-card" aria-label="Form kalkulator zakat dan infak">
+          <form class="calc-form" id="zakat-calculator" novalidate>
+            <div class="calc-fields">
+              <div class="calc-field">
+                <label for="calc-type">Pilih jenis perhitungan</label>
+                <select id="calc-type" name="type">
+                  <option value="income">Zakat penghasilan</option>
+                  <option value="savings">Zakat tabungan / maal</option>
+                  <option value="gold">Zakat emas</option>
+                  <option value="trade">Zakat perniagaan</option>
+                  <option value="fitrah">Zakat fitrah</option>
+                  <option value="infaq">Infak (sukarela)</option>
+                </select>
+              </div>
+              <div class="calc-field" data-nisab-field>
+                <label for="gold-price">Harga emas per gram saat ini (Rp)</label>
+                <input id="gold-price" name="goldPrice" type="number" min="1" step="1000" inputmode="numeric" placeholder="Masukkan harga emas terkini" required>
+                <span class="calc-help">Nisab maal dihitung berdasarkan nilai 85 gram emas. Masukkan harga terkini untuk hasil yang lebih akurat.</span>
+              </div>
+            </div>
+
+            <div class="calc-fields" data-fields="income">
+              <div class="calc-field"><label for="salary">Gaji per bulan (Rp)</label><input id="salary" name="salary" type="number" min="0" step="1000" inputmode="numeric" placeholder="Contoh: 8000000"></div>
+              <div class="calc-field"><label for="other-income">Penghasilan lain per bulan (Rp)</label><input id="other-income" name="otherIncome" type="number" min="0" step="1000" inputmode="numeric" placeholder="Contoh: 1000000"></div>
+            </div>
+            <div class="calc-fields" data-fields="savings" hidden>
+              <div class="calc-field"><label for="savings">Total tabungan / harta (Rp)</label><input id="savings" name="savings" type="number" min="0" step="1000" inputmode="numeric" placeholder="Masukkan jumlah harta"></div>
+              <div class="calc-field"><label for="savings-debt">Utang jatuh tempo (opsional, Rp)</label><input id="savings-debt" name="savingsDebt" type="number" min="0" step="1000" inputmode="numeric" placeholder="0"></div>
+            </div>
+            <div class="calc-fields" data-fields="gold" hidden>
+              <div class="calc-field"><label for="gold-grams">Emas yang dimiliki (gram)</label><input id="gold-grams" name="goldGrams" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Contoh: 100"></div>
+              <div class="calc-field"><label for="gold-debt">Utang jatuh tempo (opsional, Rp)</label><input id="gold-debt" name="goldDebt" type="number" min="0" step="1000" inputmode="numeric" placeholder="0"></div>
+            </div>
+            <div class="calc-fields" data-fields="trade" hidden>
+              <div class="calc-field"><label for="trade-assets">Aset lancar usaha (Rp)</label><input id="trade-assets" name="tradeAssets" type="number" min="0" step="1000" inputmode="numeric" placeholder="Kas, stok, piutang lancar"></div>
+              <div class="calc-field"><label for="trade-liabilities">Kewajiban jangka pendek (Rp)</label><input id="trade-liabilities" name="tradeLiabilities" type="number" min="0" step="1000" inputmode="numeric" placeholder="Masukkan kewajiban lancar"></div>
+            </div>
+            <div class="calc-fields" data-fields="fitrah" hidden>
+              <div class="calc-field"><label for="people">Jumlah jiwa</label><input id="people" name="people" type="number" min="1" step="1" inputmode="numeric" placeholder="Contoh: 4"></div>
+              <div class="calc-field"><label for="rice-price">Harga beras per kg (Rp)</label><input id="rice-price" name="ricePrice" type="number" min="0" step="100" inputmode="numeric" placeholder="Masukkan harga beras"></div>
+            </div>
+            <div class="calc-fields" data-fields="infaq" hidden>
+              <div class="calc-field"><label for="infaq-amount">Nominal infak yang ingin ditunaikan (Rp)</label><input id="infaq-amount" name="infaqAmount" type="number" min="0" step="1000" inputmode="numeric" placeholder="Masukkan nominal infak"></div>
+            </div>
+
+            <p class="calc-note" id="calc-guidance">Zakat penghasilan umumnya dihitung 2,5% jika penghasilan mencapai nisab. Perhitungan ini merupakan estimasi; untuk kepastian nisab dan ketentuan, silakan berkonsultasi dengan amil zakat.</p>
+            <div class="calc-actions">
+              <button class="st-btn" type="submit"><span>Hitung</span></button>
+              <button class="st-btn st-btn--ghost" type="reset"><span>Reset</span></button>
+            </div>
+            <div class="calc-result" id="calc-result" role="status" aria-live="polite" tabindex="-1" hidden>
+              <h2 id="result-title">Hasil Perhitungan</h2>
+              <p id="result-message"></p>
+              <p class="calc-result-amount" id="result-amount"></p>
+              <p id="result-detail"></p>
+            </div>
+          </form>
+        </section>
+        <p class="calc-footer">Perhitungan ini adalah estimasi edukatif, bukan penetapan hukum. Hubungi amil LAZ Ibadurrahman untuk konsultasi.</p>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        var form = document.getElementById('zakat-calculator');
+        var type = document.getElementById('calc-type');
+        var nisabField = document.querySelector('[data-nisab-field]');
+        var result = document.getElementById('calc-result');
+        var guidance = document.getElementById('calc-guidance');
+        var messages = {
+          income: 'Penghasilan bulanan dibandingkan dengan nisab tahunan (85 gram emas) yang dibagi 12.',
+          savings: 'Zakat maal/tabungan diperkirakan 2,5% dari harta bersih jika mencapai nisab dan telah dimiliki selama haul.',
+          gold: 'Estimasi zakat emas 2,5% dari nilai emas bersih jika mencapai nisab dan memenuhi ketentuan haul.',
+          trade: 'Estimasi zakat perniagaan 2,5% dari aset lancar bersih jika mencapai nisab dan memenuhi ketentuan haul.',
+          fitrah: 'Estimasi menggunakan 2,5 kg beras per jiwa. Nilai dapat berbeda mengikuti ketetapan setempat.',
+          infaq: 'Infak bersifat sukarela dan tidak memiliki nisab atau persentase wajib; masukkan nominal yang ingin diberikan.'
+        };
+        var money = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 });
+        function value(name) { var field = form.elements[name]; return Math.max(0, Number(field && field.value) || 0); }
+        function updateType() {
+          var selected = type.value;
+          document.querySelectorAll('[data-fields]').forEach(function (group) { group.hidden = group.getAttribute('data-fields') !== selected; });
+          nisabField.hidden = selected === 'fitrah' || selected === 'infaq';
+          document.getElementById('gold-price').required = !nisabField.hidden;
+          guidance.textContent = messages[selected];
+          result.hidden = true;
+        }
+        type.addEventListener('change', updateType);
+        form.addEventListener('reset', function () { window.setTimeout(function () { updateType(); result.hidden = true; }, 0); });
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          var selected = type.value;
+          var base = 0, threshold = 0, due = 0, title = 'Estimasi zakat', message = '', detail = '';
+          if (selected === 'infaq') {
+            due = value('infaqAmount'); title = 'Nominal infak'; message = 'Infak adalah pilihan kebaikan sesuai kemampuan Anda.';
+          } else if (selected === 'fitrah') {
+            var people = Math.floor(value('people'));
+            if (!people || !value('ricePrice')) { document.getElementById('people').focus(); return; }
+            due = people * 2.5 * value('ricePrice'); title = 'Estimasi zakat fitrah'; message = 'Perkiraan nilai zakat fitrah untuk ' + people + ' jiwa (2,5 kg per jiwa).';
+            detail = 'Jumlah beras: ' + new Intl.NumberFormat('id-ID', { maximumFractionDigits: 2 }).format(people * 2.5) + ' kg.';
+          } else {
+            var goldPrice = value('goldPrice');
+            if (!goldPrice) { document.getElementById('gold-price').focus(); return; }
+            threshold = goldPrice * 85;
+            if (selected === 'income') { base = value('salary') + value('otherIncome'); threshold /= 12; title = 'Estimasi zakat penghasilan'; }
+            if (selected === 'savings') { base = Math.max(0, value('savings') - value('savingsDebt')); title = 'Estimasi zakat tabungan / maal'; }
+            if (selected === 'gold') { base = Math.max(0, value('goldGrams') * goldPrice - value('goldDebt')); title = 'Estimasi zakat emas'; }
+            if (selected === 'trade') { base = Math.max(0, value('tradeAssets') - value('tradeLiabilities')); title = 'Estimasi zakat perniagaan'; }
+            due = base >= threshold ? base * 0.025 : 0;
+            message = base >= threshold ? 'Nilai yang dimasukkan telah mencapai nisab. Estimasi zakat sebesar 2,5%.' : 'Nilai yang dimasukkan belum mencapai nisab; zakat wajib belum terhitung dalam estimasi ini.';
+            detail = 'Nilai bersih: ' + money.format(base) + ' · Nisab estimasi: ' + money.format(threshold) + (selected === 'income' ? ' per bulan.' : ' (nilai 85 gram emas).');
+          }
+          document.getElementById('result-title').textContent = title;
+          document.getElementById('result-message').textContent = message;
+          document.getElementById('result-amount').textContent = money.format(due);
+          document.getElementById('result-detail').textContent = detail;
+          result.hidden = false;
+          result.focus();
+        });
+        updateType();
+      })();
+    </script>
+  </body>
+</html>
