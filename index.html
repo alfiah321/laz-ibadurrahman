@@ -73,7 +73,7 @@
           </ul>
 
           <div class="nb-actions" data-menu-item>
-            <a class="st-btn nb-cta" href="#get-started">
+            <a class="st-btn nb-cta" href="#contact">
               <span>Donasi</span>
             </a>
           </div>
@@ -112,7 +112,7 @@
           </p>
 
           <div class="st-btns" data-anim="item">
-            <a class="st-btn" href="#get-started">
+            <a class="st-btn" href="#contact">
               <span>Tunaikan Zakat</span>
             </a>
             <a class="st-btn st-btn--ghost ib-ghost" href="#about">
@@ -264,7 +264,7 @@
           </ol>
 
           <div class="fp-cta" data-anim="item">
-            <a class="st-btn" href="#get-started">
+            <a class="st-btn" href="#contact">
               <span>Tunaikan Zakat</span>
             </a>
             <p class="fp-note">
@@ -633,7 +633,7 @@
               <a class="st-btn" href="#features">
                 <span>Lihat Program Kami</span>
               </a>
-              <a class="st-btn st-btn--ghost" href="#get-started">
+              <a class="st-btn st-btn--ghost" href="#contact">
                 <span>Tunaikan Zakat</span>
               </a>
             </div>
@@ -755,7 +755,7 @@
             </p>
 
             <div class="pu-ctas">
-              <a class="st-btn pu-cta" href="#get-started">
+              <a class="st-btn pu-cta" href="#contact">
                 <span>Tunaikan Zakat</span>
               </a>
 
@@ -789,31 +789,50 @@
     <section id="contact" class="st donation-section" aria-labelledby="donation-heading">
       <div class="st-wrap donation-wrap">
         <div class="donation-copy">
-          <p class="st-eyebrow">Salurkan Amanah</p>
-          <h2 class="st-h2" id="donation-heading">Tunaikan <span class="hl">Zakat dan Infak</span></h2>
-          <p>Pilih jenis kontribusi dan masukkan nominalnya. Tim LAZ Ibadurrahman akan membantu konfirmasi melalui WhatsApp.</p>
-          <p class="donation-note">Form ini mengirim permintaan konfirmasi melalui WhatsApp; pembayaran belum diproses otomatis.</p>
+          <p class="st-eyebrow">Kalkulator Zakat &amp; Infak</p>
+          <h2 class="st-h2" id="donation-heading">Hitung dengan <span class="hl">Lebih Terarah</span></h2>
+          <p>Pilih jenis harta, masukkan nilainya, lalu lihat ambang nisab dan estimasi kewajibannya. Acuan nisab penghasilan mengikuti nilai BAZNAS 2026 dan dapat diperbarui.</p>
+          <p class="donation-note">Kalkulator ini panduan awal. Ketentuan dapat berbeda menurut jenis harta dan pandangan fikih; untuk kasus khusus, konsultasikan kepada amil atau ahli fikih zakat.</p>
         </div>
 
-        <form class="donation-form" id="donation-form">
-          <label class="donation-field">
-            <span>Jenis kontribusi</span>
-            <select name="jenis" required>
-              <option value="Zakat">Zakat</option>
-              <option value="Infak">Infak</option>
+        <div class="donation-form calculator-card">
+          <label class="donation-field" for="zakat-type">
+            <span>Jenis perhitungan</span>
+            <select id="zakat-type" name="jenis">
+              <option value="penghasilan">Zakat penghasilan bulanan</option>
+              <option value="jasa">Zakat jasa tahunan</option>
+              <option value="perdagangan">Zakat perdagangan</option>
+              <option value="emas">Zakat emas</option>
+              <option value="fitrah">Zakat fitrah</option>
+              <option value="infak">Infak sukarela</option>
             </select>
           </label>
-          <label class="donation-field">
-            <span>Nominal (rupiah)</span>
-            <input name="nominal" type="number" min="1000" step="1000" inputmode="numeric" placeholder="Contoh: 100000" required>
-          </label>
-          <label class="donation-field">
-            <span>Nama (opsional)</span>
-            <input name="nama" type="text" autocomplete="name" maxlength="80" placeholder="Nama Anda">
-          </label>
-          <button class="st-btn donation-submit" type="submit"><span>Lanjutkan via WhatsApp</span></button>
+          <div class="calculator-fields" id="calculator-fields"></div>
+          <button class="st-btn donation-submit" id="calculate-zakat" type="button"><span>Hitung</span></button>
+          <div class="calculation-result" id="calculation-result" role="status" aria-live="polite" hidden></div>
+          <button class="st-btn st-btn--ghost donation-submit" id="send-calculation" type="button" hidden><span>Lanjutkan via WhatsApp</span></button>
           <p class="donation-status" id="donation-status" aria-live="polite"></p>
-        </form>
+        </div>
+
+        <div class="distribution-panel">
+          <div class="distribution-intro">
+            <p class="st-eyebrow">Penyaluran sesuai ketentuan</p>
+            <h3>Penerima zakat: delapan asnaf</h3>
+            <p>Zakat disalurkan kepada golongan yang disebut dalam QS At-Taubah ayat 60. Pengelolaannya mempertimbangkan kebutuhan dan skala prioritas, sehingga tidak otomatis dibagi sama rata.</p>
+          </div>
+          <ul class="asnaf-list">
+            <li><strong>Fakir</strong><span>Hampir tidak memiliki harta atau penghasilan untuk kebutuhan dasar.</span></li>
+            <li><strong>Miskin</strong><span>Memiliki penghasilan, tetapi belum mencukupi kebutuhan dasar.</span></li>
+            <li><strong>Amil</strong><span>Petugas yang mengelola penghimpunan dan penyaluran zakat.</span></li>
+            <li><strong>Mualaf</strong><span>Orang yang dilunakkan atau dikuatkan hatinya.</span></li>
+            <li><strong>Riqab</strong><span>Pembebasan dari perbudakan atau belenggu yang sejenis.</span></li>
+            <li><strong>Gharimin</strong><span>Orang yang memiliki utang untuk kebutuhan yang dibenarkan.</span></li>
+            <li><strong>Fisabilillah</strong><span>Jalan kebaikan yang memenuhi ketentuan syariat.</span></li>
+            <li><strong>Ibnu sabil</strong><span>Musafir yang kehabisan bekal dalam perjalanan yang dibenarkan.</span></li>
+          </ul>
+          <p class="distribution-note">BAZNAS menyebut alokasi amil paling banyak 12,5%; porsi lainnya ditentukan secara proporsional menurut kebutuhan. Infak berbeda dari zakat: tidak memiliki nisab atau persentase wajib, dan penyalurannya mengikuti niat serta program kebaikan yang dipilih.</p>
+          <p class="distribution-sources">Acuan: <a href="https://www.baznas.go.id/kalkulatorzakat" target="_blank" rel="noopener noreferrer">Kalkulator Zakat BAZNAS</a> · <a href="https://baznas.go.id/news-show/Penjelasan_BAZNAS_RI_Atas_Respons_Publik_Terkait_Laporan_Keuangan_2024/3805" target="_blank" rel="noopener noreferrer">Penjelasan penyaluran delapan asnaf</a> · <a href="https://baznas.go.id/zakatfitrah" target="_blank" rel="noopener noreferrer">Panduan zakat fitrah</a></p>
+        </div>
       </div>
     </section>
 
