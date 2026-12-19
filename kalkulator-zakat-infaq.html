@@ -90,8 +90,7 @@
                   <option value="gold">Zakat emas</option>
                   <option value="trade">Zakat perniagaan</option>
                   <option value="fitrah">Zakat fitrah</option>
-                  <option value="infaq">Infak (sukarela)</option>
-                  <option value="sedekah">Sedekah (sukarela)</option>
+                  <option value="infaq-sedekah">Infak &amp; Sedekah (sukarela)</option>
                 </select>
               </div>
               <div class="calc-field" data-nisab-field>
@@ -121,11 +120,8 @@
               <div class="calc-field"><label for="people">Jumlah jiwa</label><input id="people" name="people" type="number" min="1" step="1" inputmode="numeric" placeholder="Contoh: 4"></div>
               <div class="calc-field"><label for="rice-price">Harga beras per kg (Rp)</label><input id="rice-price" name="ricePrice" type="number" min="0" step="100" inputmode="numeric" placeholder="Masukkan harga beras"></div>
             </div>
-            <div class="calc-fields" data-fields="infaq" hidden>
-              <div class="calc-field"><label for="infaq-amount">Nominal infak yang ingin ditunaikan (Rp)</label><input id="infaq-amount" name="infaqAmount" type="number" min="0" step="1000" inputmode="numeric" placeholder="Masukkan nominal infak"></div>
-            </div>
-            <div class="calc-fields" data-fields="sedekah" hidden>
-              <div class="calc-field"><label for="sedekah-amount">Nominal sedekah yang ingin ditunaikan (Rp)</label><input id="sedekah-amount" name="sedekahAmount" type="number" min="0" step="1000" inputmode="numeric" placeholder="Masukkan nominal sedekah"></div>
+            <div class="calc-fields" data-fields="infaq-sedekah" hidden>
+              <div class="calc-field"><label for="infaq-sedekah-amount">Nominal Infak &amp; Sedekah (Rp)</label><input id="infaq-sedekah-amount" name="infaqSedekahAmount" type="number" min="0" step="1000" inputmode="numeric" placeholder="Masukkan nominal Infak atau Sedekah"></div>
             </div>
 
             <p class="calc-note" id="calc-guidance">Zakat penghasilan umumnya dihitung 2,5% jika penghasilan mencapai nisab. Perhitungan ini merupakan estimasi; untuk kepastian nisab dan ketentuan, silakan berkonsultasi dengan amil zakat.</p>
@@ -174,15 +170,14 @@
           gold: 'Estimasi zakat emas 2,5% dari nilai emas bersih jika mencapai nisab dan memenuhi ketentuan haul.',
           trade: 'Estimasi zakat perniagaan 2,5% dari aset lancar bersih jika mencapai nisab dan memenuhi ketentuan haul.',
           fitrah: 'Estimasi menggunakan 2,5 kg beras per jiwa. Nilai dapat berbeda mengikuti ketetapan setempat.',
-          infaq: 'Infak bersifat sukarela dan tidak memiliki nisab atau persentase wajib; masukkan nominal yang ingin diberikan.',
-          sedekah: 'Sedekah bersifat sukarela dan dapat diberikan sesuai kemampuan Anda.'
+          'infaq-sedekah': 'Infak dan Sedekah bersifat sukarela dan tidak memiliki nisab atau persentase wajib; masukkan nominal yang ingin diberikan.'
         };
         var money = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 });
         function value(name) { var field = form.elements[name]; return Math.max(0, Number(field && field.value) || 0); }
         function updateType() {
           var selected = type.value;
           document.querySelectorAll('[data-fields]').forEach(function (group) { group.hidden = group.getAttribute('data-fields') !== selected; });
-          nisabField.hidden = selected === 'fitrah' || selected === 'infaq' || selected === 'sedekah';
+          nisabField.hidden = selected === 'fitrah' || selected === 'infaq-sedekah';
           document.getElementById('gold-price').required = !nisabField.hidden;
           guidance.textContent = messages[selected];
           result.hidden = true;
@@ -193,10 +188,8 @@
           event.preventDefault();
           var selected = type.value;
           var base = 0, threshold = 0, due = 0, title = 'Estimasi zakat', message = '', detail = '';
-          if (selected === 'infaq') {
-            due = value('infaqAmount'); title = 'Nominal infak'; message = 'Infak adalah pilihan kebaikan sesuai kemampuan Anda.';
-          } else if (selected === 'sedekah') {
-            due = value('sedekahAmount'); title = 'Nominal sedekah'; message = 'Sedekah adalah pilihan kebaikan sesuai kemampuan Anda.';
+          if (selected === 'infaq-sedekah') {
+            due = value('infaqSedekahAmount'); title = 'Nominal Infak & Sedekah'; message = 'Infak dan Sedekah adalah pilihan kebaikan sesuai kemampuan Anda.';
           } else if (selected === 'fitrah') {
             var people = Math.floor(value('people'));
             if (!people || !value('ricePrice')) { document.getElementById('people').focus(); return; }
@@ -218,8 +211,8 @@
           document.getElementById('result-message').textContent = message;
           document.getElementById('result-amount').textContent = money.format(due);
           document.getElementById('result-detail').textContent = detail;
-          var category = selected === 'infaq' ? 'Infak' : selected === 'sedekah' ? 'Sedekah' : 'Zakat';
-          var accountNumber = selected === 'infaq' || selected === 'sedekah' ? '7099887798' : '7099887782';
+          var category = selected === 'infaq-sedekah' ? 'Infak & Sedekah' : 'Zakat';
+          var accountNumber = selected === 'infaq-sedekah' ? '7099887798' : '7099887782';
           var bankName = 'BSI';
           var qrType = selected === 'infaq' ? 'infak' : selected === 'sedekah' ? 'sedekah' : 'zakat';
           document.getElementById('payment-category-label').textContent = 'Transfer ke rekening ' + category;

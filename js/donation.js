@@ -68,8 +68,8 @@
       { id: 'people', label: 'Jumlah jiwa yang dibayarkan', hint: 'Zakat fitrah untuk setiap jiwa yang wajib ditanggung.', value: '1', min: '1', step: '1' },
       { id: 'ricePrice', label: 'Harga beras atau makanan pokok per kilogram', hint: 'Nilai uang mengikuti harga makanan pokok setempat.', value: '', min: '1' }
     ],
-    infak: [
-      { id: 'infakAmount', label: 'Nominal infak (rupiah)', hint: 'Infak adalah pemberian sukarela; tidak ada nisab atau persentase wajib.', value: '', min: '1' },
+    'infaq-sedekah': [
+      { id: 'infakSedekahAmount', label: 'Nominal Infak & Sedekah (rupiah)', hint: 'Infak dan Sedekah bersifat sukarela; tidak ada nisab atau persentase wajib.', value: '', min: '1' },
       { id: 'infakProgram', label: 'Niatkan untuk program', type: 'select', options: [
         ['sosial', 'Sosial dan kemanusiaan'],
         ['pendidikan', 'Pendidikan'],
@@ -78,9 +78,6 @@
         ['ekonomi', 'Pemberdayaan ekonomi'],
         ['umum', 'Program kebaikan umum']
       ] }
-    ],
-    sedekah: [
-      { id: 'sedekahAmount', label: 'Nominal sedekah (rupiah)', hint: 'Sedekah bersifat sukarela dan dapat disalurkan sesuai niat kebaikan.', value: '', min: '1' }
     ]
   };
 
@@ -114,12 +111,11 @@
     var title = document.getElementById('qris-demo-title');
     var image = document.getElementById('qris-demo-image');
     if (!accountNumber || !bankName || !title || !image) return;
-    var infak = type === 'infak';
-    var sedekah = type === 'sedekah';
-    accountNumber.textContent = infak || sedekah ? '7099887798' : '7099887782';
+    var infaqSedekah = type === 'infaq-sedekah';
+    accountNumber.textContent = infaqSedekah ? '7099887798' : '7099887782';
     bankName.textContent = 'BSI';
-    title.textContent = infak ? 'Transfer Rekening Infak BSI' : sedekah ? 'Transfer Rekening Sedekah BSI' : 'Transfer Rekening Zakat BSI';
-    image.src = 'assets/qris-demo-' + (infak ? 'infak' : sedekah ? 'sedekah' : 'zakat') + '-laz-ibadurrahman.png?v=20261219';
+    title.textContent = infaqSedekah ? 'Transfer Rekening Infak & Sedekah BSI' : 'Transfer Rekening Zakat BSI';
+    image.src = 'assets/qris-demo-' + (infaqSedekah ? 'infak' : 'zakat') + '-laz-ibadurrahman.png?v=20261219';
   }
 
   function value(id) {
@@ -221,28 +217,17 @@
       return;
     }
 
-    if (type === 'infak') {
-      var infakAmount = value('infakAmount');
+    if (type === 'infaq-sedekah') {
+      var infaqSedekahAmount = value('infakSedekahAmount');
       var programSelect = document.getElementById('infakProgram');
       var programName = programSelect.options[programSelect.selectedIndex].text;
-      updatePaymentAccount('infak');
-      result('Rencana infak sukarela', [
-        'Infak tidak memakai nisab atau tarif wajib.',
+      updatePaymentAccount('infaq-sedekah');
+      result('Rencana Infak & Sedekah sukarela', [
+        'Infak dan Sedekah tidak memakai nisab atau tarif wajib.',
         'Program pilihan: ' + programName + '.',
         'Nominal ditentukan oleh pemberi sesuai kemampuan.'
-      ], infakAmount, false,
-        'Infak sukarela\nProgram: ' + programName + '\nNominal: ' + currency.format(infakAmount));
-      return;
-    }
-
-    if (type === 'sedekah') {
-      var sedekahAmount = value('sedekahAmount');
-      updatePaymentAccount('sedekah');
-      result('Rencana sedekah sukarela', [
-        'Sedekah bersifat sukarela.',
-        'Nominal ditentukan oleh pemberi sesuai kemampuan.'
-      ], sedekahAmount, false,
-        'Sedekah sukarela\nNominal: ' + currency.format(sedekahAmount));
+      ], infaqSedekahAmount, false,
+        'Infak & Sedekah sukarela\nProgram: ' + programName + '\nNominal: ' + currency.format(infaqSedekahAmount));
       return;
     }
   }
