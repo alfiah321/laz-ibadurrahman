@@ -30,9 +30,22 @@
       .calc-result h2 { margin-bottom: 8px; font: 700 20px var(--st-font-heading); }
       .calc-result-amount { margin: 8px 0; color: #15803d; font: 900 clamp(28px, 5vw, 40px)/1.2 var(--st-font-heading); overflow-wrap: anywhere; }
       .calc-result p { color: #425348; }
+      .calc-payment { display: grid; grid-template-columns: 180px 1fr; gap: 22px; align-items: center; margin-top: 18px; padding-top: 18px; border-top: 1px solid #dcebe0; }
+      .calc-payment__qr { margin: 0; text-align: center; }
+      .calc-payment__qr img { display: block; width: 180px; height: 180px; margin: 0 auto 8px; border: 8px solid #fff; border-radius: 12px; box-shadow: 0 8px 24px rgba(15, 61, 32, .12); }
+      .calc-payment__qr figcaption { color: #526457; font-size: 12px; font-weight: 700; }
+      .calc-payment__info { display: grid; gap: 8px; }
+      .calc-payment__label { color: #526457; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+      .calc-payment__name { margin: 0; font: 800 18px var(--st-font-heading); }
+      .calc-account { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+      .calc-account__number { color: #0f3d20; font-size: 20px; font-weight: 900; letter-spacing: .04em; }
+      .calc-copy { min-height: 38px; padding: 8px 12px; border: 1px solid #15803d; border-radius: 8px; background: #fff; color: #15803d; font: 800 13px var(--st-font-body); cursor: pointer; }
+      .calc-copy:focus-visible { outline: 3px solid rgba(21, 128, 61, .22); }
+      .calc-payment__amount { margin: 4px 0 0; color: #15803d; font-weight: 900; }
+      .calc-payment__note { margin: 0; color: #526457; font-size: 12px; line-height: 1.55; }
       .calc-back { margin-bottom: 22px; }
       .calc-footer { padding: 22px 0; text-align: center; color: #526457; font-size: 14px; }
-      @media (max-width: 600px) { .calc-fields { grid-template-columns: 1fr; } .calc-actions .st-btn { width: 100%; } }
+      @media (max-width: 600px) { .calc-fields { grid-template-columns: 1fr; } .calc-actions .st-btn { width: 100%; } .calc-payment { grid-template-columns: 1fr; text-align: center; } .calc-account { justify-content: center; } }
     </style>
   </head>
   <body>
@@ -121,6 +134,22 @@
               <p id="result-message"></p>
               <p class="calc-result-amount" id="result-amount"></p>
               <p id="result-detail"></p>
+              <div class="calc-payment" id="calc-payment">
+                <figure class="calc-payment__qr">
+                  <img src="assets/qris-demo-laz-ibadurrahman.png" alt="QR demo rekening LAZ Ibadurrahman">
+                  <figcaption>QR DEMO</figcaption>
+                </figure>
+                <div class="calc-payment__info">
+                  <span class="calc-payment__label">Transfer ke rekening pribadi</span>
+                  <p class="calc-payment__name">LAZ Ibadurrahman — Mandiri</p>
+                  <div class="calc-account">
+                    <span class="calc-account__number" id="account-number">1720000299059</span>
+                    <button class="calc-copy" id="copy-account" type="button"><span>Salin nomor</span></button>
+                  </div>
+                  <p class="calc-payment__amount" id="payment-amount"></p>
+                  <p class="calc-payment__note">Kode ini adalah QR demo dan belum merupakan QRIS resmi yang dapat dipindai untuk pembayaran. Gunakan nomor rekening di atas untuk transfer simulasi atau demo lokal.</p>
+                </div>
+              </div>
             </div>
           </form>
         </section>
@@ -182,8 +211,30 @@
           document.getElementById('result-message').textContent = message;
           document.getElementById('result-amount').textContent = money.format(due);
           document.getElementById('result-detail').textContent = detail;
+          document.getElementById('payment-amount').textContent = due > 0 ? 'Nominal simulasi: ' + money.format(due) : 'Masukkan nominal untuk menampilkan simulasi';
           result.hidden = false;
           result.focus();
+        });
+        document.getElementById('copy-account').addEventListener('click', function () {
+          var accountNumber = document.getElementById('account-number').textContent;
+          var button = this;
+          function copied() {
+            button.querySelector('span').textContent = 'Nomor tersalin';
+            window.setTimeout(function () { button.querySelector('span').textContent = 'Salin nomor'; }, 1600);
+          }
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(accountNumber).then(copied).catch(function () {});
+          } else {
+            var temporary = document.createElement('textarea');
+            temporary.value = accountNumber;
+            temporary.setAttribute('readonly', '');
+            temporary.style.position = 'fixed';
+            temporary.style.opacity = '0';
+            document.body.appendChild(temporary);
+            temporary.select();
+            if (document.execCommand('copy')) copied();
+            document.body.removeChild(temporary);
+          }
         });
         updateType();
       })();
