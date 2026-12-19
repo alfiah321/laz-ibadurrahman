@@ -78,6 +78,9 @@
         ['ekonomi', 'Pemberdayaan ekonomi'],
         ['umum', 'Program kebaikan umum']
       ] }
+    ],
+    sedekah: [
+      { id: 'sedekahAmount', label: 'Nominal sedekah (rupiah)', hint: 'Sedekah bersifat sukarela dan dapat disalurkan sesuai niat kebaikan.', value: '', min: '1' }
     ]
   };
 
@@ -97,11 +100,26 @@
 
   function renderFields() {
     fieldsContainer.innerHTML = definitions[typeSelect.value].map(fieldMarkup).join('');
+    updatePaymentAccount(typeSelect.value);
     resultBox.hidden = true;
     sendButton.hidden = true;
     status.textContent = '';
     latestSummary = '';
     if (qrisAmount) qrisAmount.textContent = 'Nominal akan tampil setelah perhitungan.';
+  }
+
+  function updatePaymentAccount(type) {
+    var accountNumber = document.getElementById('qris-demo-account');
+    var bankName = document.getElementById('qris-demo-bank');
+    var title = document.getElementById('qris-demo-title');
+    var image = document.getElementById('qris-demo-image');
+    if (!accountNumber || !bankName || !title || !image) return;
+    var infak = type === 'infak';
+    var sedekah = type === 'sedekah';
+    accountNumber.textContent = infak || sedekah ? '7099887798' : '7099887782';
+    bankName.textContent = 'BSI';
+    title.textContent = infak ? 'Transfer Rekening Infak BSI' : sedekah ? 'Transfer Rekening Sedekah BSI' : 'Transfer Rekening Zakat BSI';
+    image.src = 'assets/qris-demo-' + (infak ? 'infak' : sedekah ? 'sedekah' : 'zakat') + '-laz-ibadurrahman.png?v=20261219';
   }
 
   function value(id) {
@@ -203,15 +221,30 @@
       return;
     }
 
-    var infakAmount = value('infakAmount');
-    var programSelect = document.getElementById('infakProgram');
-    var programName = programSelect.options[programSelect.selectedIndex].text;
-    result('Rencana infak sukarela', [
-      'Infak tidak memakai nisab atau tarif wajib.',
-      'Program pilihan: ' + programName + '.',
-      'Nominal ditentukan oleh pemberi sesuai kemampuan.'
-    ], infakAmount, false,
-      'Infak sukarela\nProgram: ' + programName + '\nNominal: ' + currency.format(infakAmount));
+    if (type === 'infak') {
+      var infakAmount = value('infakAmount');
+      var programSelect = document.getElementById('infakProgram');
+      var programName = programSelect.options[programSelect.selectedIndex].text;
+      updatePaymentAccount('infak');
+      result('Rencana infak sukarela', [
+        'Infak tidak memakai nisab atau tarif wajib.',
+        'Program pilihan: ' + programName + '.',
+        'Nominal ditentukan oleh pemberi sesuai kemampuan.'
+      ], infakAmount, false,
+        'Infak sukarela\nProgram: ' + programName + '\nNominal: ' + currency.format(infakAmount));
+      return;
+    }
+
+    if (type === 'sedekah') {
+      var sedekahAmount = value('sedekahAmount');
+      updatePaymentAccount('sedekah');
+      result('Rencana sedekah sukarela', [
+        'Sedekah bersifat sukarela.',
+        'Nominal ditentukan oleh pemberi sesuai kemampuan.'
+      ], sedekahAmount, false,
+        'Sedekah sukarela\nNominal: ' + currency.format(sedekahAmount));
+      return;
+    }
   }
 
   typeSelect.addEventListener('change', renderFields);
