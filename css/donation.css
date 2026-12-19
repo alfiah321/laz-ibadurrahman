@@ -206,24 +206,38 @@
 }
 
 .qris-demo__code {
-  display: grid;
   width: 150px;
   aspect-ratio: 1;
-  place-items: center;
   border: 8px solid #fff;
   outline: 1px solid #d5e1d7;
-  background-color: #fff;
-  background-image: repeating-conic-gradient(#163b26 0 25%, #fff 0 50%);
-  background-size: 18px 18px;
-  color: #fff;
-  font-size: 17px;
-  font-weight: 900;
-  text-shadow: 0 1px 4px #000;
+  border-radius: 8px;
+  object-fit: contain;
 }
 
 .qris-demo__amount {
   color: var(--st-text);
   font-weight: 800;
+}
+
+.qris-demo__account {
+  color: var(--st-text);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.qris-demo__copy {
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid #15803d;
+  border-radius: 8px;
+  background: #fff;
+  color: #15803d;
+  font: 800 13px var(--st-font-body);
+  cursor: pointer;
+}
+
+.qris-demo__copy:focus-visible {
+  outline: 3px solid rgba(21, 128, 61, .22);
 }
 
 .qris-demo__note {

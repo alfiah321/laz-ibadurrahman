@@ -6,6 +6,30 @@
   var resultBox = document.getElementById('calculation-result');
   var status = document.getElementById('donation-status');
   var qrisAmount = document.getElementById('qris-demo-amount');
+  var qrisAccountCopy = document.getElementById('qris-demo-copy');
+  if (qrisAccountCopy) {
+    qrisAccountCopy.addEventListener('click', function () {
+      var accountNumber = document.getElementById('qris-demo-account').textContent;
+      var button = this;
+      function copied() {
+        button.querySelector('span').textContent = 'Nomor tersalin';
+        window.setTimeout(function () { button.querySelector('span').textContent = 'Salin nomor rekening'; }, 1600);
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(accountNumber).then(copied).catch(function () {});
+      } else {
+        var temporary = document.createElement('textarea');
+        temporary.value = accountNumber;
+        temporary.setAttribute('readonly', '');
+        temporary.style.position = 'fixed';
+        temporary.style.opacity = '0';
+        document.body.appendChild(temporary);
+        temporary.select();
+        if (document.execCommand('copy')) copied();
+        document.body.removeChild(temporary);
+      }
+    });
+  }
   if (!typeSelect || !fieldsContainer || !calculateButton || !resultBox || !sendButton) return;
 
   var whatsappNumber = '6285265531560';
